@@ -1,0 +1,28 @@
+name: "MiMo Code Review"
+description: "AI-powered code review using Xiaomi MiMo reasoning models"
+author: "gandartx"
+
+inputs:
+  mimo-api-key:
+    description: "Xiaomi MiMo API key"
+    required: true
+  review-depth:
+    description: "Review depth: quick, standard, deep"
+    default: "standard"
+  model:
+    description: "MiMo model to use"
+    default: "mimo-v2.5-reasoning"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install mimo-review-agent
+      shell: bash
+      run: pip install mimo-review-agent
+
+    - name: Run review
+      shell: bash
+      env:
+        MIMO_API_KEY: ${{ inputs.mimo-api-key }}
+      run: |
+        git diff origin/${{ github.base_ref }}...HEAD | mimo-review diff

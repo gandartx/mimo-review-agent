@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mimo-review-agent"
+version = "0.1.0"
+description = "AI-powered code review agent using Xiaomi MiMo reasoning models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "gandartx", email = "gandartx@gmail.com" }]
+keywords = ["code-review", "ai", "mimo", "xiaomi", "agent", "github"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "httpx>=0.27",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "tree-sitter>=0.22",
+]
+
+[project.optional-dependencies]
+github = ["PyGithub>=2.0"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+mimo-review = "mimo_review.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mimo_review"]
